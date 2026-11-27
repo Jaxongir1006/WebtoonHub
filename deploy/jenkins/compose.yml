@@ -1,0 +1,30 @@
+name: webtoonhub-jenkins
+
+services:
+  jenkins:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: webtoonhub-jenkins:local
+    container_name: webtoonhub_jenkins
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8088:8080"
+      - "127.0.0.1:50000:50000"
+    environment:
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=true"
+      TZ: "Asia/Tashkent"
+      JENKINS_DOCKER_NETWORK: "webtoonhub-jenkins-net"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - jenkins_net
+
+volumes:
+  jenkins_home:
+
+networks:
+  jenkins_net:
+    name: webtoonhub-jenkins-net
+    driver: bridge

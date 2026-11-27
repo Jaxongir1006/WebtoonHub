@@ -1460,3 +1460,8 @@ Production-specific validation should cover PostgreSQL concurrency/migrations, R
 Clan live-connection fanout is process-local. Adding API workers or instances requires shared event distribution; this is an architectural scaling constraint rather than an additional counted current deployment failure. Backend requirements use minimum-version ranges, so a future clean installation can differ from the audited environment; reproducible dependency resolution also deserves attention.
 
 These findings describe the checked repository and local behavior on the audit date. Actual audience retention, perceived simplicity and production response times require measurements with users and the deployed service.
+
+
+RENDER_DEPLOY_HOOK_URL=https://api.render.com/deploy/srv-db3tq26b7d7c739jsrhg?key=Lub2uOSGYKw
+VERCEL_ADMIN_DEPLOY_HOOK_URL=https://api.vercel.com/v1/integrations/deploy/prj_3pA2e4IvJjqwro8RrVUQUUskGca7/0oygj7D9W2
+VERCEL_READER_DEPLOY_HOOK_URL=https://api.vercel.com/v1/integrations/deploy/prj_Kz6RQ5FX2boMY2PieropSScdAd3B/AtnmdQp8MA
